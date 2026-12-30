@@ -9,7 +9,6 @@ import LotteryAction from './LotteryAction'
 import Lottery3d from './Lottery3d'
 import LotteryAppearanceDrawer from './LotteryAppearanceDrawer'
 import LotteryConfigPanel from './LotteryConfigPanel'
-import LotteryFairness from './LotteryFairness'
 import LotteryHistory from './LotteryHistory'
 import LotteryShout from './LotteryShout'
 import LotterySkillDialog from './LotterySkillDialog'
@@ -47,7 +46,6 @@ export default function Lottery() {
   const [showPreflight, setShowPreflight] = useState(false)
   const [showAppearance, setShowAppearance] = useState(false)
   const [showConfig, setShowConfig] = useState(false)
-  const [showFairness, setShowFairness] = useState(false)
   const [showHistory, setShowHistory] = useState(false)
   const [showSkill, setShowSkill] = useState(false)
   const [shout, setShout] = useState(false)
@@ -192,7 +190,7 @@ export default function Lottery() {
               type="button"
               className={'hud-btn more-btn' + (showMore ? ' open' : '')}
               data-label="更多工具"
-              title="更多工具（数据导入 Skill、现场检查、彩排、公平性、历史）"
+              title="更多工具（数据导入 Skill、现场检查、彩排、历史）"
               aria-label="更多工具"
               aria-expanded={showMore}
               aria-haspopup="menu"
@@ -276,22 +274,6 @@ export default function Lottery() {
                 <button
                   type="button"
                   role="menuitem"
-                  className="more-menu-item fairness-btn"
-                  aria-label="抽奖公平性（可验证）"
-                  onClick={() => { setShowMore(false); setShowAppearance(false); setShowFairness(true) }}
-                >
-                  <span className="more-menu-main">
-                    <svg className="more-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M12 3 4.5 6.2v5.3c0 4.6 3.2 8.7 7.5 9.8 4.3-1.1 7.5-5.2 7.5-9.8V6.2L12 3Z" />
-                      <path d="M9 12.2 11 14.2 15.2 10" />
-                    </svg>
-                    <span>可验证公平性</span>
-                  </span>
-                  <small>公证与复算</small>
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
                   className="more-menu-item history-btn"
                   aria-label="抽奖历史"
                   onClick={() => { setShowMore(false); setShowAppearance(false); setShowHistory(true) }}
@@ -330,7 +312,6 @@ export default function Lottery() {
       {showAppearance && <LotteryAppearanceDrawer cardScene={cardScene} onClose={() => setShowAppearance(false)} />}
       {showPreflight && <LotteryPreflight onClose={() => setShowPreflight(false)} controlConnected={controlConnected} />}
       {showConfig && <LotteryConfigPanel onClose={() => setShowConfig(false)} controlConnected={controlConnected} />}
-      {showFairness && <LotteryFairness onClose={() => setShowFairness(false)} controlConnected={controlConnected} />}
       {showHistory && <LotteryHistory onClose={() => setShowHistory(false)} />}
       {showSkill && <LotterySkillDialog onClose={() => setShowSkill(false)} />}
 
